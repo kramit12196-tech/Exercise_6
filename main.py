@@ -168,6 +168,8 @@ class DiceWindow(QWidget):
 
         # חיבור כפתור ההטלה לפונקציית הטלת הקוביות
         self.roll_button.clicked.connect(self.roll_dice)
+        # חיבור כפתור האיפוס
+        self.reset_button.clicked.connect(self.reset_dice)
 
         # ציור הגרף הראשוני
         self.update_graph()
@@ -236,6 +238,23 @@ class DiceWindow(QWidget):
         self.fig.tight_layout()
         self.canvas.draw()
 
+        # איפוס הקוביות והנתונים
+    def reset_dice(self):
+
+        # איפוס מערך המונים
+        self.sum_counts = np.zeros(11, dtype=int)
+
+        # החזרת תמונות הקוביות למצב ההתחלתי
+        self.dice1_label.setPixmap(self.dice_images[0])
+        self.dice2_label.setPixmap(self.dice_images[0])
+
+        # איפוס הנתונים המוצגים
+        self.sum_label.setText("-")
+        self.total_rolls_label.setText("0")
+        self.average_label.setText("-")
+
+        # עדכון הגרף לאחר האיפוס
+        self.update_graph()
 
 # הפעלת התוכנית
 if __name__ == "__main__":
