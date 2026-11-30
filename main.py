@@ -38,6 +38,10 @@ class DiceWindow(QWidget):
 
         # יצירת הכפתורים
         self.roll_button = QPushButton("Roll Dice")
+        self.roll_10_button = QPushButton("×10")
+        self.roll_20_button = QPushButton("×20")
+        self.roll_50_button = QPushButton("×50")
+        self.roll_100_button = QPushButton("×100")
         self.reset_button = QPushButton("Reset")
 
         # קו הפרדה בין הכפתורים לנתונים
@@ -63,6 +67,10 @@ class DiceWindow(QWidget):
         self.sum_title_label.setObjectName("sum_title")
         self.sum_label.setObjectName("sum_value")
         self.roll_button.setObjectName("roll_button")
+        self.roll_10_button.setObjectName("multi_roll_button")
+        self.roll_20_button.setObjectName("multi_roll_button")
+        self.roll_50_button.setObjectName("multi_roll_button")
+        self.roll_100_button.setObjectName("multi_roll_button")
         self.reset_button.setObjectName("reset_button")
         self.divider.setObjectName("divider")
         self.total_rolls_title_label.setObjectName("stat_title")
@@ -123,10 +131,19 @@ class DiceWindow(QWidget):
         sum_layout.addWidget(self.sum_title_label)
         sum_layout.addWidget(self.sum_label)
 
+        # סידור כפתורי ההטלה המרובה בשורה אופקית
+        multi_roll_layout = QHBoxLayout()
+        multi_roll_layout.setSpacing(8)
+        multi_roll_layout.addWidget(self.roll_10_button, 1)
+        multi_roll_layout.addWidget(self.roll_20_button, 1)
+        multi_roll_layout.addWidget(self.roll_50_button, 1)
+        multi_roll_layout.addWidget(self.roll_100_button, 1)
+
         # סידור הכפתורים זה מתחת לזה
         buttons_layout = QVBoxLayout()
         buttons_layout.setSpacing(10)
         buttons_layout.addWidget(self.roll_button)
+        buttons_layout.addLayout(multi_roll_layout)
         buttons_layout.addWidget(self.reset_button)
 
         # סידור שורת מספר ההטלות
