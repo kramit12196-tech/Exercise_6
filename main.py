@@ -185,6 +185,10 @@ class DiceWindow(QWidget):
 
         # חיבור כפתור ההטלה לפונקציית הטלת הקוביות
         self.roll_button.clicked.connect(self.roll_dice)
+        self.roll_10_button.clicked.connect(self.roll_10)
+        self.roll_20_button.clicked.connect(self.roll_20)
+        self.roll_50_button.clicked.connect(self.roll_50)
+        self.roll_100_button.clicked.connect(self.roll_100)
         # חיבור כפתור האיפוס
         self.reset_button.clicked.connect(self.reset_dice)
 
@@ -211,6 +215,70 @@ class DiceWindow(QWidget):
         self.sum_label.setText(str(dice_sum))
 
         # חישוב ועדכון מספר ההטלות הכולל
+        total_rolls = np.sum(self.sum_counts)
+        self.total_rolls_label.setText(str(total_rolls))
+
+        # חישוב ועדכון ממוצע הסכומים
+        total_sum = np.sum(self.sum_counts * self.x_values)
+        average_sum = total_sum / total_rolls
+        self.average_label.setText(f"{average_sum:.2f}")
+
+        # עדכון גרף ההתפלגות
+        self.update_graph()
+
+        # ביצוע 10 הטלות
+    def roll_10(self):
+        self.roll_multiple(10)
+
+    # ביצוע 20 הטלות
+    def roll_20(self):
+        self.roll_multiple(20)
+
+    # ביצוע 50 הטלות
+    def roll_50(self):
+        self.roll_multiple(50)
+
+    # ביצוע 100 הטלות
+    def roll_100(self):
+        self.roll_multiple(100)
+
+
+        # ביצוע מספר הטלות בבת אחת
+    def roll_multiple(self, n):
+
+        # הגרלת מערך ערכים עבור כל קובייה
+        dice1 = np.random.randint(1, 7, n)
+        dice2 = np.random.randint(1, 7, n)
+
+        # חישוב סכומי הקוביות בכל ההטלות
+        dice_sums = dice1 + dice2
+
+        # ספירת מספר ההופעות של כל סכום
+        new_counts = np.array([
+            np.sum(dice_sums == 2),
+            np.sum(dice_sums == 3),
+            np.sum(dice_sums == 4),
+            np.sum(dice_sums == 5),
+            np.sum(dice_sums == 6),
+            np.sum(dice_sums == 7),
+            np.sum(dice_sums == 8),
+            np.sum(dice_sums == 9),
+            np.sum(dice_sums == 10),
+            np.sum(dice_sums == 11),
+            np.sum(dice_sums == 12)
+        ])
+
+        # הוספת התוצאות למערך המונים הקיים
+        self.sum_counts += new_counts
+
+        # הצגת תמונות הקוביות מההטלה האחרונה
+        self.dice1_label.setPixmap(self.dice_images[dice1[-1] - 1])
+        self.dice2_label.setPixmap(self.dice_images[dice2[-1] - 1])
+
+        # הצגת סכום ההטלה האחרונה
+        self.sum_label.setText(str(dice_sums[-1]))
+
+        # עדכון מספר ההטלות הכולל
         total_rolls = np.sum(self.sum_counts)
         self.total_rolls_label.setText(str(total_rolls))
 
