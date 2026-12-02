@@ -7,14 +7,16 @@ from PySide6.QtCore import Qt
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 
-import numpy as np
+from About import AboutWindow
 
+import numpy as np
 
 # הגדרת החלון הראשי
 class DiceWindow(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.about_window = AboutWindow()
         self.initUI()
 
     # הגדרת ממשק המשתמש
@@ -43,6 +45,7 @@ class DiceWindow(QWidget):
         self.roll_50_button = QPushButton("×50")
         self.roll_100_button = QPushButton("×100")
         self.reset_button = QPushButton("Reset")
+        self.about_button = QPushButton("About")
 
         # קו הפרדה בין הכפתורים לנתונים
         self.divider = QFrame()
@@ -72,6 +75,7 @@ class DiceWindow(QWidget):
         self.roll_50_button.setObjectName("multi_roll_button")
         self.roll_100_button.setObjectName("multi_roll_button")
         self.reset_button.setObjectName("reset_button")
+        self.about_button.setObjectName("about_button")
         self.divider.setObjectName("divider")
         self.total_rolls_title_label.setObjectName("stat_title")
         self.average_title_label.setObjectName("stat_title")
@@ -173,6 +177,7 @@ class DiceWindow(QWidget):
         right_layout.addWidget(self.divider)
         right_layout.addLayout(stats_layout)
         right_layout.addStretch()
+        right_layout.addWidget(self.about_button)
 
         # יצירת הפריסה הראשית של החלון (כשני שליש לגרף משמאל וכשליש לפקדים מימין)
         main_layout = QHBoxLayout()
@@ -191,9 +196,15 @@ class DiceWindow(QWidget):
         self.roll_100_button.clicked.connect(self.roll_100)
         # חיבור כפתור האיפוס
         self.reset_button.clicked.connect(self.reset_dice)
+        # חיבור כפתור אודות
+        self.about_button.clicked.connect(self.about_clicked)
 
         # ציור הגרף הראשוני
         self.update_graph()
+
+        # פתיחת חלון אודות
+    def about_clicked(self):
+        self.about_window.show()
 
     # הטלת שתי קוביות ועדכון התצוגה והגרף
     def roll_dice(self):
@@ -294,17 +305,31 @@ class DiceWindow(QWidget):
     def update_graph(self):
         self.ax.clear()
 
-        # שרטוט גרף העמודות לפי המערך הנוכחי
-        bars = self.ax.bar(self.x_values, self.sum_counts, color="royalblue")
+        # הגדרת רקע לבן לגרף
+        self.fig.patch.set_facecolor("#FFFFFF")
+        self.ax.set_facecolor("#FFFFFF")
+
+        # שרטוט גרף העמודות בצבע התואם לכפתור ההטלה הראשי
+        bars = self.ax.bar(self.x_values, self.sum_counts, color="#2563EB", width=0.68)
+
+        # שרטוט קו רציף העוקב אחר גובה העמודות
+        self.ax.plot(
+            self.x_values,
+            self.sum_counts,
+            color="#1E3A8A",
+            linewidth=0.9,
+            marker="o",
+            markersize=3.5
+        )
 
         # הצגת מספר ההופעות מעל עמודות הגדולות מאפס בלבד
         labels = np.where(self.sum_counts > 0, self.sum_counts.astype(str), "")
-        self.ax.bar_label(bars, labels=labels, padding=3)
+        self.ax.bar_label(bars, labels=labels, padding=6, color="#1E293B", fontsize=10)
 
-        # הגדרת כותרות וערכי צירים
-        self.ax.set_title("Sum Distribution", fontsize=13, fontweight="bold")
-        self.ax.set_xlabel("Dice sum", fontsize=11)
-        self.ax.set_ylabel("Frequency", fontsize=11)
+        # הגדרת כותרות וערכי צירים בצבע כחול-אפור כהה
+        self.ax.set_title("Sum Distribution", fontsize=14, fontweight="bold", color="#1E293B", pad=14)
+        self.ax.set_xlabel("Dice sum", fontsize=11, color="#1E293B", labelpad=8)
+        self.ax.set_ylabel("Frequency", fontsize=11, color="#1E293B", labelpad=8)
         self.ax.set_xticks(self.x_values)
 
         # קביעת תחילת ציר Y באפס והשארת מרווח לתווית העליונה
@@ -314,10 +339,13 @@ class DiceWindow(QWidget):
         else:
             self.ax.set_ylim(0, max_count * 1.15 + 1)
 
-        # עיצוב נקי של הצירים וקווי הרשת
+        # עיצוב נקי של הצירים, השנתות וקווי הרשת
         self.ax.spines["top"].set_visible(False)
         self.ax.spines["right"].set_visible(False)
-        self.ax.grid(axis="y", linestyle="-", alpha=0.3)
+        self.ax.spines["left"].set_color("#94A3B8")
+        self.ax.spines["bottom"].set_color("#94A3B8")
+        self.ax.tick_params(colors="#475569", labelsize=10)
+        self.ax.grid(axis="y", color="#E2E8F0", linestyle="-", linewidth=0.8)
         self.ax.set_axisbelow(True)
 
         self.fig.tight_layout()

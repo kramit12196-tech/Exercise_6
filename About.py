@@ -18,15 +18,15 @@ class AboutWindow(QWidget):
         self.setStyleSheet("background-color: #202734;")
 
         self.layout = QVBoxLayout()
-        self.layout.setSpacing(6)
-        self.layout.setContentsMargins(16, 12, 16, 12)
+        self.layout.setSpacing(5)
+        self.layout.setContentsMargins(16, 10, 16, 10)
         #---------------------------------------
 
         #---------- תמונת המפתח ----------
         self.photo_label = QLabel()
-        self.photo_label.setPixmap(QPixmap("profile.png").scaled(140, 150, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+        self.photo_label.setPixmap(QPixmap("profile.png").scaled(115, 120, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
         self.photo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.photo_label.setFixedHeight(150)
+        self.photo_label.setFixedHeight(120)
 
         self.layout.addWidget(self.photo_label)
         #----------------------------------
@@ -34,13 +34,13 @@ class AboutWindow(QWidget):
         #---------- פרטים אישיים ----------
         self.name_label = QLabel("Amit Kremer")
         self.name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.name_label.setStyleSheet("color: white; font-size: 23px; font-weight: bold;")
-        self.name_label.setFixedHeight(35)
+        self.name_label.setStyleSheet("color: white; font-size: 22px; font-weight: bold;")
+        self.name_label.setFixedHeight(30)
 
         self.role_label = QLabel("Mechanical Engineering Student | App Developer")
         self.role_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.role_label.setStyleSheet("color: #AFC8E6; font-size: 12px;")
-        self.role_label.setFixedHeight(25)
+        self.role_label.setFixedHeight(20)
 
         self.layout.addWidget(self.name_label)
         self.layout.addWidget(self.role_label)
@@ -48,7 +48,7 @@ class AboutWindow(QWidget):
 
         #---------- כרטיס פרטי הקשר ----------
         self.contact_card = QWidget()
-        self.contact_card.setFixedHeight(105)
+        self.contact_card.setFixedHeight(98)
         self.contact_card.setStyleSheet("background-color: #2B394D; border-radius: 10px;")
 
         self.contact_layout = QVBoxLayout()
@@ -98,7 +98,7 @@ class AboutWindow(QWidget):
 
         #---------- כרטיס פרויקטים ----------
         self.projects_card = QWidget()
-        self.projects_card.setFixedHeight(265)
+        self.projects_card.setFixedHeight(325)
         self.projects_card.setStyleSheet("background-color: #2B394D; border-radius: 10px;")
 
         self.projects_layout = QVBoxLayout()
@@ -178,6 +178,28 @@ class AboutWindow(QWidget):
         self.github5_row.addWidget(self.github5_label)
         self.github5_row.addStretch()
         self.projects_layout.addLayout(self.github5_row)
+
+        # הוספת פרויקט תרגיל 6
+        self.ex6_label = QLabel("Exercise 6: Monte Carlo & Dice Simulation")
+        self.ex6_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.ex6_label.setStyleSheet("color: white; font-size: 12px; background: transparent;")
+        self.projects_layout.addWidget(self.ex6_label)
+
+        self.github6_icon = QLabel("GH")
+        self.github6_icon.setFixedSize(22, 22)
+        self.github6_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.github6_icon.setStyleSheet("color: white; background-color: #24292F; font-size: 10px; font-weight: bold; border-radius: 3px;")
+
+        self.github6_label = QLabel('<a href="https://github.com/kramit12196-tech/Exercise_6" style="color:#85C6FF;">GitHub - Exercise 6</a>')
+        self.github6_label.setOpenExternalLinks(True)
+        self.github6_label.setStyleSheet("background: transparent;")
+
+        self.github6_row = QHBoxLayout()
+        self.github6_row.addStretch()
+        self.github6_row.addWidget(self.github6_icon)
+        self.github6_row.addWidget(self.github6_label)
+        self.github6_row.addStretch()
+        self.projects_layout.addLayout(self.github6_row)
 
         self.projects_card.setLayout(self.projects_layout)
         self.layout.addWidget(self.projects_card)
