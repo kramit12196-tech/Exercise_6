@@ -344,6 +344,11 @@ class DiceWindow(QWidget):
 # הפעלת התוכנית
 if __name__ == "__main__":
     app = QApplication()
+
+    # טעינת קובץ העיצוב
+    with open("style.qss", "r", encoding="utf-8") as file:
+        app.setStyleSheet(file.read())
+
     window = DiceWindow()
     window.show()
     app.exec()
